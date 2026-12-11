@@ -34,8 +34,8 @@ jobs:
           script: |
             const body = process.env.PR_BODY || '';
             const errors = [];
-            if (!/\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\s+#\d+/i.test(body)) {
-              errors.push('PR body must contain "Closes #<issue>".');
+            if (!/\b(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+/i.test(body)) {
+              errors.push('PR body must contain "Closes #<issue>" (finishing PR) or "Refs #<issue>".');
             }
             if (!/\bREQ-\d{3,}\b/.test(body)) {
               errors.push('PR body must reference a requirement id such as REQ-001.');

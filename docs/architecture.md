@@ -21,6 +21,19 @@ flowchart LR
     end
 ```
 
+## Project layers ([ADR-0003](adr/0003-application-architecture.md))
+
+```mermaid
+flowchart TD
+    Api[Api<br/>Minimal API, authn/z, rate limiting] --> App[Application<br/>use cases, validation, prompts, ports]
+    App --> Dom[Domain]
+    Infra[Infrastructure<br/>IChatClient + OllamaSharp, audit log] --> App
+    Infra --> Dom
+    Api -. composition root .-> Infra
+```
+
+Dependency rules: `Api -> Application -> Domain`; `Infrastructure -> Application/Domain`; `Domain` depends on nothing. Ports `IChatModel` and `IAuditLog` live in `Application` and are implemented in `Infrastructure`.
+
 ## Components
 
 - **API** (.NET 9, Minimal API): the only public surface; uses `Microsoft.Extensions.AI` (`IChatClient`) with OllamaSharp.

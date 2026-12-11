@@ -7,7 +7,9 @@ Architecture: Client -> ASP.NET Core Minimal API (authn, authz, rate limiting, v
 
 - **Issue first.** Never start work without a GitHub issue. Branch as `feat/<issue>-slug` (or `fix/`, `docs/`, `chore/`...). Never push to `main`.
 - **Conventional Commits** for commits and PR titles: `type(scope): subject` (types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert). Scopes: api, docker, security, docs, ci.
-- PRs must contain `Closes #n` and a `REQ-xxx` id. Squash merge.
+- Branch name: `<type>/<issue>-slug`. Intermediate commits use footer `Refs: #n`.
+- PR/squash title ends with `(#n)`, e.g. `feat(api): add chat endpoint (#42)`. PR body has `REQ-xxx`, and `Closes #n` only on the PR that finishes the issue. Squash merge.
+- **Architecture (ADR-0003):** Clean/Onion, single deployable, 4 projects (Domain, Application, Infrastructure, Api); `Api -> Application -> Domain`, `Infrastructure -> Application/Domain`; ports `IChatModel`, `IAuditLog`.
 - **No secrets** in code, config, logs, tests or docs. Use environment variables / user-secrets; commit only `.env.example` with placeholders.
 - **Traceability chain:** REQ -> Issue -> PR -> Commit -> CHANGELOG -> Release. See `docs/traceability.md`.
 - Record significant decisions as ADRs in `docs/adr/` (use the `adr-writer` skill).

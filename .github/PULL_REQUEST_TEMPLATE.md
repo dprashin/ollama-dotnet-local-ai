@@ -4,7 +4,7 @@
 
 ## Traceability (required)
 
-- Closes #<!-- issue number -->
+- Closes #<!-- issue number; use "Refs #n" instead if this PR does not finish the issue -->
 - Requirement: REQ-<!-- id from docs/requirements.md -->
 
 ## Changes

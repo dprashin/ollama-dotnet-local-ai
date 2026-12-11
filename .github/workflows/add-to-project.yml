@@ -1,0 +1,29 @@
+# Adds new issues and PRs to a GitHub Projects v2 board.
+#
+# Required setup (manual):
+#   1. Create a Projects v2 board (user or org level).
+#   2. Create a PAT (classic: scopes `project` + `repo`; or fine-grained with
+#      Projects read/write) and store it as repository secret ADD_TO_PROJECT_PAT.
+#      The default GITHUB_TOKEN cannot access user-level Projects v2.
+#   3. Set repository variable PROJECT_URL, e.g.
+#      https://github.com/users/<user>/projects/<n>
+# Without both, this workflow skips itself.
+name: add-to-project
+
+on:
+  issues:
+    types: [opened, transferred]
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    if: ${{ vars.PROJECT_URL != '' }}
+    steps:
+      - uses: actions/add-to-project@v1.0.2
+        with:
+          project-url: ${{ vars.PROJECT_URL }}
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}

@@ -1,0 +1,40 @@
+name: Task
+description: A small, technical unit of work
+title: "[Task] "
+labels: ["type:task"]
+body:
+  - type: input
+    id: req
+    attributes:
+      label: Requirement ID
+      description: Use "n/a" only for pure chores.
+      placeholder: REQ-001
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent story
+      placeholder: "#34"
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: Merged via PR with "Closes #n"
+        - label: Tests/CI pass
+        - label: Docs updated where relevant
+        - label: No secrets committed

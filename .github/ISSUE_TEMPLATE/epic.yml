@@ -1,0 +1,49 @@
+name: Epic
+description: A large body of work spanning several stories
+title: "[Epic] "
+labels: ["type:epic"]
+body:
+  - type: input
+    id: req
+    attributes:
+      label: Requirement IDs
+      description: REQ ids from docs/requirements.md covered by this epic.
+      placeholder: REQ-001, REQ-002
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What outcome does this epic deliver and why?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope (in / out)
+    validations:
+      required: true
+  - type: textarea
+    id: stories
+    attributes:
+      label: Stories
+      description: Task list of child stories (link issues as they are created).
+      placeholder: "- [ ] #123"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: All child stories are closed
+        - label: Acceptance criteria are verified
+        - label: Documentation and ADRs are updated
+        - label: CHANGELOG entry exists via Conventional Commits
+        - label: No secrets or sensitive data committed

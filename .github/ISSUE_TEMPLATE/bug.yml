@@ -1,0 +1,57 @@
+name: Bug
+description: Something is broken or behaves unexpectedly
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: input
+    id: req
+    attributes:
+      label: Related requirement ID
+      placeholder: REQ-001
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, .NET SDK, Docker version, model tag. Do not paste secrets.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (redacted)
+      render: shell
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria for the fix
+      placeholder: "- [ ] Regression test added"
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: Root cause identified
+        - label: Regression test added
+        - label: Fixed via PR with "Closes #n"
+        - label: Not a security vulnerability (those go to the SECURITY.md channel)
